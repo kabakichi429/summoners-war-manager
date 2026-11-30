@@ -5047,7 +5047,7 @@ textarea {
 }
 
 /* ==========================================
-   機能③＆④：全22種マトリクス＆売却除外設定レシピ
+   機能③＆④：全23種マトリクス＆売却除外設定レシピ
    ========================================== */
 .exclusion-recipe-card,
 .special-keep-rules-card {
@@ -5143,6 +5143,88 @@ textarea {
   color: #fff;
 }
 
+.matrix-subtitle {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.matrix-quick-rules-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.mqr-item code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fde047;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 0.72rem;
+}
+
+.mqr-sub {
+  color: #94a3b8;
+  font-size: 0.7rem;
+}
+
+.matrix-rune-pills-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+}
+
+.matrix-pills-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  white-space: nowrap;
+}
+
+.matrix-rune-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.matrix-rune-pill {
+  background: rgba(10, 14, 23, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.matrix-rune-pill:hover {
+  border-color: rgba(223, 178, 58, 0.5);
+  color: #fff;
+}
+
+.matrix-rune-pill.active {
+  background: rgba(223, 178, 58, 0.24);
+  border-color: var(--accent-gold);
+  color: #fde047;
+  font-weight: 800;
+}
+
 .matrix-filter-btns {
   display: flex;
   gap: 6px;
@@ -5171,8 +5253,8 @@ textarea {
 
 .rune-matrix-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
 }
 
 .matrix-rune-card {
@@ -5185,21 +5267,78 @@ textarea {
   gap: 8px;
 }
 
+.matrix-rune-card.prio-top {
+  border-color: rgba(223, 178, 58, 0.45);
+}
+
 .matrix-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  padding-bottom: 6px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.matrix-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .matrix-rune-name {
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 800;
   color: #fff;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+}
+
+.matrix-drop-badge {
+  font-size: 0.69rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.matrix-prio-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+.matrix-prio-badge.prio-top {
+  background: rgba(223, 178, 58, 0.2);
+  border: 1px solid rgba(223, 178, 58, 0.45);
+  color: #fde047;
+}
+
+.matrix-prio-badge.prio-mid {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+.matrix-prio-badge.prio-niche {
+  background: rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #cbd5e1;
+}
+
+.matrix-effect-bar {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fde68a;
+  background: rgba(223, 178, 58, 0.08);
+  border-left: 3px solid var(--accent-gold);
+  padding: 4px 8px;
+  border-radius: 0 4px 4px 0;
 }
 
 .matrix-set-type {
@@ -5214,27 +5353,82 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
 }
 
 .matrix-slot-row {
   display: grid;
-  grid-template-columns: 42px 1fr;
+  grid-template-columns: 46px 1fr;
   gap: 6px;
   align-items: baseline;
-  background: rgba(10, 14, 23, 0.5);
+  background: rgba(10, 14, 23, 0.55);
   padding: 5px 8px;
   border-radius: 5px;
+}
+
+.matrix-slot-row.matrix-slot-odd {
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px dashed rgba(148, 163, 184, 0.25);
 }
 
 .matrix-slot-num {
   font-weight: 800;
   color: var(--accent-gold);
+  font-size: 0.74rem;
 }
 
 .matrix-keep-tag {
-  color: #6ee7b7;
+  color: #a7f3d0;
   font-weight: 600;
+  line-height: 1.4;
+}
+
+.matrix-detail-box {
+  font-size: 0.74rem;
+  line-height: 1.48;
+  padding: 7px 9px;
+  border-radius: 6px;
+}
+
+.matrix-sell-box {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  color: #fecdd3;
+}
+
+.matrix-sell-box strong {
+  color: #fda4af;
+}
+
+.matrix-cutoff-line {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(244, 63, 94, 0.2);
+  color: #fef08a;
+}
+
+.matrix-cutoff-line strong {
+  color: #fde047;
+}
+
+.matrix-reapp-box {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  color: #e0f2fe;
+}
+
+.matrix-reapp-box strong {
+  color: #7dd3fc;
+}
+
+.matrix-reapp-warn {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fef3c7;
+}
+
+.matrix-reapp-warn strong {
+  color: #fbbf24;
 }
 
 .matrix-sell-tag {
@@ -5243,10 +5437,20 @@ textarea {
 }
 
 .matrix-sub-note {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: #cbd5e1;
-  line-height: 1.45;
+  line-height: 1.48;
   padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.matrix-users-line {
+  color: #fde047;
+  font-size: 0.73rem;
+  line-height: 1.42;
 }
 
 /* ==========================================
