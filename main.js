@@ -5489,21 +5489,14 @@ function initApp() {
   const localDimRaidData = localStorage.getItem('summoners_war_dim_raid_data');
   if (localDimRaidData) {
     try {
-      dimensionRaidSets = JSON.parse(localDimRaidData);
-      let dimRaidUpdated = false;
-      PRESET_DIMENSION_RAID_SETS.forEach(preset => {
-        const curIdx = dimensionRaidSets.findIndex(s => s.id === preset.id);
-        if (curIdx === -1) {
-          dimensionRaidSets.push(preset);
-          dimRaidUpdated = true;
-        } else {
-          dimensionRaidSets[curIdx] = preset;
-          dimRaidUpdated = true;
-        }
-      });
-      if (dimRaidUpdated) {
-        saveDimensionRaidSetsToLocalStorage();
-      }
+      const parsedDimSets = JSON.parse(localDimRaidData);
+      const presetIds = new Set(PRESET_DIMENSION_RAID_SETS.map(p => p.id));
+      const userCustomDimSets = Array.isArray(parsedDimSets)
+        ? parsedDimSets.filter(s => s && !presetIds.has(s.id))
+        : [];
+      // プリセットは常に定義順（最新セットを先頭）で最新化し、ユーザー自作セットは後ろに保持
+      dimensionRaidSets = [...PRESET_DIMENSION_RAID_SETS, ...userCustomDimSets];
+      saveDimensionRaidSetsToLocalStorage();
     } catch (e) {
       dimensionRaidSets = [...PRESET_DIMENSION_RAID_SETS];
       saveDimensionRaidSetsToLocalStorage();
