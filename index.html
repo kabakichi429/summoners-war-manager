@@ -544,7 +544,7 @@
         <button type="button" class="rune-subnav-btn" data-rune-subtab="cleanup">
           <span class="subnav-icon">🧹</span>
           <span>一括売却ツアー</span>
-          <span class="rune-subtab-badge" id="cleanup-progress-badge">0/8</span>
+          <span class="rune-subtab-badge" id="cleanup-progress-badge">0/16</span>
         </button>
         <button type="button" class="rune-subnav-btn" data-rune-subtab="matrix">
           <span class="subnav-icon">📊</span>
@@ -707,15 +707,15 @@
       </div>
 
       <!-- ==========================================
-           サブペイン2：機能② 10分で100〜300個減らす！「一括売却ステップ・チェックリスト」
+           サブペイン2：機能② 徹底的に300〜600個減らす！「一括売却16ステップ・4フェーズチェックリスト」
            ========================================== -->
       <div id="rune-subpane-cleanup" class="rune-subpane" style="display: none;">
         <!-- 進捗＆売却カウンターダッシュボード -->
         <div class="cleanup-dashboard-card">
           <div class="cleanup-dash-top">
             <div>
-              <h3>🧹 10分で100〜300個減らす！一括断捨離8ステップ</h3>
-              <p>サマナの「ルーン管理画面 ➔ 検索フィルター」を以下の通りに設定して、後悔ゼロの順番で一気にまとめ売りしましょう！</p>
+              <h3>🧹 ガッツリ300〜600個減らす！一括断捨離16ステップ（4フェーズ構成）</h3>
+              <p>サマナの「ルーン管理画面 ➔ 検索フィルター」を安全度100%の順番に細かく当てて、後悔ゼロでどんどんまとめ売りしましょう！</p>
             </div>
             <button type="button" id="btn-reset-cleanup-steps" class="btn btn-secondary btn-sm">🔄 チェックをリセット</button>
           </div>
@@ -723,7 +723,7 @@
           <!-- プログレスバー -->
           <div class="cleanup-progress-wrap">
             <div class="cleanup-progress-labels">
-              <span>断捨離ツアー進捗: <strong id="cleanup-done-text">0 / 8 ステップ完了</strong></span>
+              <span>断捨離ツアー進捗: <strong id="cleanup-done-text">0 / 16 ステップ完了</strong></span>
               <span id="cleanup-percent-text">0%</span>
             </div>
             <div class="cleanup-progress-bar-bg">
@@ -745,11 +745,26 @@
               <button type="button" id="btn-sold-reset" class="btn-mini-clear">0に戻す</button>
             </div>
           </div>
+
+          <!-- フェーズ絞り込み＆未完了のみ表示バー -->
+          <div class="cleanup-filter-toolbar">
+            <div class="cleanup-phase-btns" id="cleanup-phase-filters">
+              <button type="button" class="cleanup-phase-btn active" data-cphase="all">すべて (16)</button>
+              <button type="button" class="cleanup-phase-btn" data-cphase="p1">🟢 Phase 1: 超安全 (3)</button>
+              <button type="button" class="cleanup-phase-btn" data-cphase="p2">🟡 Phase 2: 矛盾OP一掃 (6)</button>
+              <button type="button" class="cleanup-phase-btn" data-cphase="p3">🟠 Phase 3: 奇数・余剰 (4)</button>
+              <button type="button" class="cleanup-phase-btn" data-cphase="p4">🔵 Phase 4: 強化途中・仕上げ (3)</button>
+            </div>
+            <label class="cleanup-hide-done-label">
+              <input type="checkbox" id="cleanup-hide-done-toggle">
+              <span>未完了のみ表示</span>
+            </label>
+          </div>
         </div>
 
-        <!-- 8ステップリストコンテナ -->
+        <!-- 16ステップリストコンテナ -->
         <div class="cleanup-steps-list" id="cleanup-steps-container">
-          <!-- JSで8ステップを生成 -->
+          <!-- JSで16ステップを生成 -->
         </div>
       </div>
 

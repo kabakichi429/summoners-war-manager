@@ -10089,71 +10089,174 @@ const PRESET_RUNE_MULES = [
   }
 ];
 
-// 一括売却ツアー（8ステップ断捨離チェックリスト）データ
+// 一括売却ツアー（16ステップ・4フェーズ断捨離チェックリスト）データ
 const CLEANUP_STEPS_DATA = [
+  // ================= Phase 1：超安全・迷わず即売却（安全度100%） =================
   {
     id: 'step-1',
-    title: 'Step 1：2・4・6番の「実数メインOP（速度以外）」を一括売却',
-    impact: '目安: 20〜60個削減 / 安全度100%',
-    filterRecipe: '【番号】2, 4, 6 ➔ 【メインOP】体力(+), 攻撃力(+), 防御力(+) ➔ 【初期ランク】ヒーロー以下',
-    desc: '偶数スロット（2・4・6番）のメインOPが「％」ではなく「＋（実数）」のルーンは、どのモンスターにも使いません。一括選択してすべてマナに変えましょう！',
-    caution: '※例外：「初期レジェンド（橙）かつサブOPに攻撃速度があるもの」だけは+6〜+9まで叩き、速度が3ハネ以上すれば最速バラ枠として使えます（跳ねなければ即売却）。'
+    phase: 'p1',
+    phaseLabel: 'Phase 1｜超安全・即売り',
+    title: 'Step 1：★5以下 ＆ 初期ランク「レア（青）以下」をすべて一括売却',
+    impact: '目安: 10〜50個削減 / 安全度100%',
+    filterRecipe: '①【グレード】★1〜★5 ➔ 一括売却 ／ ②【初期ランク】ノーマル, マジック, レア ➔ 一括売却',
+    desc: '深淵周回ができる段階では、★5以下のルーンや初期ランクがレア（青）以下の★6ルーンはサブOPの伸びしろが圧倒的に足りません。叩くマナの節約にもなるため、まずはここから一括選択で全処分しましょう！',
+    caution: '※例外：まだ始めたばかりの初級段階で「2番メイン速度（青）」だけ足りていない場合のみ、一時的な繋ぎとして保護してください。'
   },
   {
     id: 'step-2',
-    title: 'Step 2：アタッカー系（激怒・猛攻・刃）の「6番 効果抵抗 / 効果的中」を一括売却',
-    impact: '目安: 15〜40個削減 / 安全度99%',
-    filterRecipe: '【種類】激怒, 猛攻, 刃 ➔ 【番号】6番 ➔ 【メインOP】効果抵抗, 効果的中',
-    desc: '激怒・猛攻・刃は火力を出すためのセットです。6番が効果抵抗や効果的中のものはアタッカーの役割と完全に矛盾するため、レジェンドであっても練磨・練成の価値がありません。',
-    caution: '※例外：サブOPに「攻撃速度」があり、+6で速度が2ハネ(+16+)〜3ハネする場合は「迅速のバラ枠パーツ」としてのみ残す価値があります。速度がなければ即売却！'
+    phase: 'p1',
+    phaseLabel: 'Phase 1｜超安全・即売り',
+    title: 'Step 2：2・4・6番の「実数メインOP（ヒーロー以下）」を一括売却',
+    impact: '目安: 20〜60個削減 / 安全度100%',
+    filterRecipe: '【番号】2, 4, 6番 ➔ 【メインOP】体力(+), 攻撃力(+), 防御力(+) ➔ 【初期ランク】ヒーロー以下',
+    desc: '偶数スロット（2・4・6番）のメインOPが「％」ではなく「＋（実数）」のヒーロー以下は、どのモンスターにも使い道がありません。初期ランクをヒーロー以下に絞っているので誤売却リスクは0%です！',
+    caution: '※ここでは「ヒーロー以下」だけを選ぶため、レジェンドの速度3〜4ハネガチャ候補は安全に保護されます。'
   },
   {
     id: 'step-3',
-    title: 'Step 3：迅速ルーンの「サブOPに速度がないヒーロー（紫）」を一掃',
-    impact: '目安: 20〜50個削減 / 安全度98%',
-    filterRecipe: '【種類】迅速 ➔ 【番号】1, 3, 5, 4, 6番 ➔ 【初期ランク】ヒーロー以下 ➔ サブOPに「攻撃速度」がないものを選択',
-    desc: '迅速ルーンは「最速を取るため」に着けるセットです。サブOPに最初から攻撃速度が付いていないヒーロールーンは、後からジェムで速度を付けても最大+10程度にしかならないため100%不要です！',
-    caution: '※2番のメイン「攻撃速度」だけは例外としてキープしてください。'
+    phase: 'p1',
+    phaseLabel: 'Phase 1｜超安全・即売り',
+    title: 'Step 3：2・4・6番「実数レジェンド（橙）」の速度なし即売り＆速度ガチャ清算',
+    impact: '目安: 10〜30個削減 / 安全度99%',
+    filterRecipe: '【番号】2, 4, 6番 ➔ 【メインOP】体力(+), 攻撃力(+), 防御力(+) ➔ 【初期ランク】レジェンド',
+    desc: '実数メインの初期レジェンド（橙）は「錬成石」を使う価値がゼロ！サブOPに「攻撃速度」が付いていないものはその場で全売却し、速度が付いているものだけ+6まで叩いて1回でも速度以外に跳ねたら即売却しましょう！',
+    caution: '※例外：最終的に速度が3〜4ハネ（+22〜+26以上）した実数レジェンドだけは、カビラ・バナード等の「最速バラ枠」としてロック保護。'
   },
+
+  // ================= Phase 2：セット効果×メインOPの「矛盾ルーン」を一掃 =================
   {
     id: 'step-4',
-    title: 'Step 4：1・3・5番（奇数）の「未強化(+0)ヒーローで速度なし＆実数混じり」を一掃',
-    impact: '目安: 40〜100個削減 / 効果最大！',
-    filterRecipe: '【番号】1, 3, 5番 ➔ 【検索：初期ランク】ヒーロー ➔ 【サブOP】体力(+), 攻撃力(+), 防御力(+) ➔ 【右上ソート】「強化度 ▲(低い順)」で+0を先頭表示',
-    desc: 'インベントリ圧迫の最大の原因が「なんとなく残した1・3・5番の紫ルーン」です！検索フィルターには強化度指定がないため、ルーン一覧右上の並び替えプルダウンを「強化度 ▲（昇順・低い順）」にすると、未強化（+0）が先頭にズラッと並びます。',
-    caution: '※例外：「破壊・反撃・守護」で体力%・防御%・クリ率・抵抗の3つが綺麗に揃っている高効率候補のみ+6まで様子見。'
+    phase: 'p2',
+    phaseLabel: 'Phase 2｜矛盾OP一掃',
+    title: 'Step 4：火力セット（激怒・猛攻・刃）の「6番 効果抵抗 / 効果的中」を一括売却',
+    impact: '目安: 15〜40個削減 / 安全度99%',
+    filterRecipe: '【種類】激怒, 猛攻, 刃 ➔ 【番号】6番 ➔ 【メインOP】効果抵抗, 効果的中',
+    desc: '激怒・猛攻・刃は火力を出すためのセットです。6番が効果抵抗や効果的中のものはアタッカーの役割と完全に矛盾するため、レジェンドであっても錬成する価値がなく一掃してOKです！',
+    caution: '※例外：①『猛攻』の6番的中（サブに速度＋攻撃%付き）はセアラ（爆弾）用に保護。②サブ速度+5以上の橙だけ速度3ハネガチャを試して外れたら即売却。'
   },
   {
     id: 'step-5',
-    title: 'Step 5：昔叩きかけて放置している「+3 〜 +9」の負けルーンを成仏させる',
-    impact: '目安: 30〜80個削減 / 即効性◎',
-    filterRecipe: '【ルーン一覧の右上プルダウン（並び替え）】➔ 「強化度」を選択 ➔ 横の矢印を「▲（昇順・低い順）」にする（+0のすぐ下に+3・+6・+9が固まって並びます！）',
-    desc: '※ゲーム内の「検索フィルター」の中には強化度（+3〜+9）の項目はありません！代わりに、ルーン一覧の右上にある並び替え（ソート）を「強化度 ▲（低い順）」に切り替えると、【+0 ➔ +3 ➔ +6 ➔ +9】の順番に綺麗に塊で並びます。',
-    caution: '💡重要仕様：ゲーム内の「一括選択」ボタンを押しても、+1以上に強化したルーンは自動保護されて選ばれません。ゴミ箱マーク（選択売却）を押したあと、+3・+6・+9の塊を手動タップでチェックして売却しましょう！'
+    phase: 'p2',
+    phaseLabel: 'Phase 2｜矛盾OP一掃',
+    title: 'Step 5：激怒の「4番 体%/防%/攻%」＆ 猛攻の「体%/防%/抵抗」を一掃',
+    impact: '目安: 15〜40個削減 / 安全度99%',
+    filterRecipe: '①【種類】激怒 ➔ 【番号】4番 ➔ 【メインOP】体力%, 防御%, 攻撃% ／ ②【種類】猛攻 ➔ 【番号】2, 4, 6番 ➔ 【メインOP】体力%, 防御%, 効果抵抗',
+    desc: '激怒（クリダメ+40%）の4番は「クリダメ」が絶対核のため、4番が体力%・防御%・攻撃%ではセット効果が死にます。同様に猛攻（攻撃+35%）の耐久・抵抗メインも矛盾しているため迷わず処分できます！',
+    caution: '⚠️超重要例外：『猛攻』の「4番 攻撃%」だけは手持ちの鬼武者（火鬼・水鬼・風鬼）とセアラに必須のため、このステップでは絶対に売らないこと！'
   },
   {
     id: 'step-6',
-    title: 'Step 6：ダブつきがちな「4番 クリ率」ルーンの不要セット整理',
-    impact: '目安: 10〜30個削減',
-    filterRecipe: '【番号】4番 ➔ 【メインOP】クリティカル率',
-    desc: 'アタッカーの基本は「4番クリダメ」です。4番クリ率を使うのは「ヴェルデハイル（暴走/反撃/迅速）」「水イフ・スペクトラ・オラクル系・イカル」など一部のみ。元気・忍耐・保護・集中などでサブOPが微妙な4番クリ率はすべて売却してOK！',
-    caution: '※暴走・反撃・迅速・刃の4番クリ率で「速度」や「体力%・攻撃%」が跳ねているものはヴェルデハイル等用にキープ。'
+    phase: 'p2',
+    phaseLabel: 'Phase 2｜矛盾OP一掃',
+    title: 'Step 6：耐久サポート系（元気・果報・忍耐・保護・高揚・根性）の「攻撃% / クリダメ」を一掃',
+    impact: '目安: 20〜50個削減 / 安全度98%',
+    filterRecipe: '【種類】元気, 果報, 忍耐, 保護, 高揚, 根性 ➔ 【番号】2, 4, 6番 ➔ 【メインOP】攻撃%, クリダメ',
+    desc: '耐久・回復・抵抗サポーター向けのセットに火力メインOPが付いた不一致ルーンを一気に片付けます。ここを掃除するだけで2/4/6番の余剰枠がゴッソリ空きます！',
+    caution: '※例外：サブ速度が2ハネ(+16+)している高速パーツ、または『水シュタルク』用に体力%が特大跳ねした元気/高揚4番クリダメのみ保護。'
   },
   {
     id: 'step-7',
-    title: 'Step 7：基礎2セット（元気・守護・集中・忍耐）の低スコア紫ルーン整理',
-    impact: '目安: 20〜50個削減',
-    filterRecipe: '【種類】元気, 守護, 集中, 忍耐 ➔ 【初期ランク】ヒーロー',
-    desc: 'カイロスで副産物として大量に落ちる元気・集中・忍耐・守護は、意志や破壊に比べて余りやすいセットです。+6時点で「速度+15以上」または「目的ステータス（体力%や防御%等）が2ハネ(+22%以上)」していないヒーローは売却しましょう。',
-    caution: '※ダリオン・タラニス・イカル用の「守護（防御%特化）」や、ヴェルデ用の「反撃」は必要数だけ確保。'
+    phase: 'p2',
+    phaseLabel: 'Phase 2｜矛盾OP一掃',
+    title: 'Step 7：ダブつきがちな「4番 クリ率」の不要10セットを一括売却',
+    impact: '目安: 15〜35個削減 / 安全度98%',
+    filterRecipe: '【番号】4番 ➔ 【メインOP】クリティカル率 ➔ 【種類】元気, 守護, 集中, 忍耐, 保護, 果報, 封印, 命中, 高揚, 根性',
+    desc: 'アタッカーの基本は「4番クリダメ」、サポーターは「4番体力%/防御%」です。4番クリ率を使うのはヴェルデハイルや一部暴走・迅速・刃キャラのみのため、上記10セットの4番クリ率は倉庫を圧迫するだけです！',
+    caution: '※暴走・反撃・迅速・刃・意志の4番クリ率で「速度」や「耐久%/攻撃%」が高く跳ねたものだけヴェルデ等用にキープ。'
   },
   {
     id: 'step-8',
-    title: 'Step 8：【見落としがち】実数ジェム＆レア（青）変換ジェムの一括売却',
-    impact: 'マナ大量獲得＆ジェム枠確保',
-    filterRecipe: '【ルーン管理 ➔ ジェム/練磨石タブ】➔ 実数（体力+/攻撃+/防御+）の変換ジェム ＆ 青色の変換ジェム',
-    desc: 'ルーンをわざわざ「実数（＋）」に変換することはほぼありません（まれに速度0レオ用で速度を消す時くらい）。実数の変換ジェム（青・紫）や、数値の低いレア（青）ジェムを売ると数百万マナになり、枠もスッキリします！',
-    caution: '※「攻撃速度」「体力%」「攻撃%」「防御%」の練磨石（青でも使う！）は売らずに残してください。売るのは「変換ジェム」の不要分です。'
+    phase: 'p2',
+    phaseLabel: 'Phase 2｜矛盾OP一掃',
+    title: 'Step 8：迅速ルーンの「サブOPに速度がないヒーロー以下」を全売却',
+    impact: '目安: 20〜50個削減 / 安全度98%',
+    filterRecipe: '【種類】迅速 ➔ 【番号】1, 3, 5, 4, 6番 ➔ 【初期ランク】ヒーロー以下 ➔ サブOPに「攻撃速度」がないものを選択',
+    desc: '迅速ルーンは「最速を取るため」に着けるセットです。サブOPに最初から攻撃速度が付いていないヒーロールーンは、後からジェムで速度を付けても最大+10止まりのため100%不要です！',
+    caution: '※「2番メイン攻撃速度」だけは仕様上サブに速度が付かないため、必ず選択から外して保護してください！'
+  },
+  {
+    id: 'step-9',
+    phase: 'p2',
+    phaseLabel: 'Phase 2｜矛盾OP一掃',
+    title: 'Step 9：精霊産「封印」の速度なし ＆ 「根性・命中・高揚」の余剰ヒーローを一掃',
+    impact: '目安: 25〜60個削減 / 精霊周回勢に効果大！',
+    filterRecipe: '①【種類】封印 ➔ 速度なし紫・6番抵抗 ／ ②【種類】根性, 命中, 高揚 ➔ 【初期ランク】ヒーロー以下',
+    desc: '精霊ダンジョン周回で気づくと大量に溜まる4セット！封印はボス無効の純対人用のため「速度なし」は全売りOK。根性・命中・高揚は各2〜3セット分の良品（速度+15+や体力%/防御%特大）だけ残して残りはバッサリ処分！',
+    caution: '※同じ精霊産の『闘志』と『決意（イカル用）』は消費量が多いため、ここでは対象外として広めに残してください。'
+  },
+
+  // ================= Phase 3：倉庫圧迫の最大元凶！奇数番＆余剰セット深掘り =================
+  {
+    id: 'step-10',
+    phase: 'p3',
+    phaseLabel: 'Phase 3｜奇数・余剰深掘り',
+    title: 'Step 10：1・3・5番（奇数）の「+0ヒーローで実数2個以上 / 速度なしバラバラ」を一掃',
+    impact: '目安: 40〜100個削減 / 効果最大！',
+    filterRecipe: '【番号】1, 3, 5番 ➔ 【初期ランク】ヒーロー ➔ 【サブOP】体力(+), 攻撃力(+), 防御力(+) ➔ 【右上ソート】強化度 ▲(低い順)',
+    desc: 'インベントリ圧迫の最大原因が「なんとなく残した未強化(+0)の奇数紫」です！並び替えを「強化度 ▲（低い順）」にすると+0が先頭に並ぶので、実数2個以上や速度なし・サブ不揃いの奇数紫を一掃しましょう！',
+    caution: '※例外：破壊・反撃・守護・暴走・意志で「体力%・防御%・抵抗・クリ率」が3つ綺麗に揃ったレオ/受け用候補のみ+6テストへ。'
+  },
+  {
+    id: 'step-11',
+    phase: 'p3',
+    phaseLabel: 'Phase 3｜奇数・余剰深掘り',
+    title: 'Step 11：余りやすい基礎2セット（元気・集中・忍耐・刃）の妥協ヒーローを厳格足切り',
+    impact: '目安: 30〜70個削減 / 効果大！',
+    filterRecipe: '【種類】元気, 集中, 忍耐, 刃 ➔ 【初期ランク】ヒーロー',
+    desc: '巨人・ドラゴン周回で無限に増える4セットは「上位の厳選品だけ」残せば十分！+6時点で「速度+15以上」または「目的ステ（元気＝体%、刃＝率+15%/ダメ、集中＝速度+的中、忍耐＝抵抗+耐久%）が2ハネ」しない紫はすべて売却しましょう！',
+    caution: '※『守護』はイカル・アイアン用の3・5番防御%特化が必要なため、別枠で「防御%2ハネ未満かつ速度なし」だけ処分するのが安全です。'
+  },
+  {
+    id: 'step-12',
+    phase: 'p3',
+    phaseLabel: 'Phase 3｜奇数・余剰深掘り',
+    title: 'Step 12：1・3・5番（奇数）の「伸びない・速度なしレジェンド（橙）」を見切る',
+    impact: '目安: 15〜40個削減 / 上級断捨離',
+    filterRecipe: '【番号】1, 3, 5番 ➔ 【初期ランク】レジェンド ➔ 【サブOP】実数(+)あり',
+    desc: '「初期橙だから売りづらい…」と溜まりがちな奇数レジェンドを整理！奇数番は錬成石を使う優先度が極めて低いため、実数に2回以上跳ねた奇数橙や、迅速・封印・集中・元気・根性の速度なし奇数橙は思い切って売却してOKです！',
+    caution: '※例外：暴走・意志・破壊・激怒・吸血で「速度0でも有効%やクリ率/クリダメが3〜4ハネした高スコア品（レオ用・PVE大砲用）」は絶対保護！'
+  },
+  {
+    id: 'step-13',
+    phase: 'p3',
+    phaseLabel: 'Phase 3｜奇数・余剰深掘り',
+    title: 'Step 13：無形ルーンの「実数跳ねハズレ品」を整理（※無形は錬成石不可！）',
+    impact: '目安: 5〜20個削減 / 誤保管解消',
+    filterRecipe: '【種類】無形 ➔ 【右上ソート】強化度 ▲（低い順）',
+    desc: '深淵限定の無形ルーンですが、公式仕様で「錬成石（サブOP再抽選）」が使えません！未強化の候補を+6まで叩き、実数に2回跳ねたハズレ品や、すでに上位互換を複数持つ低効率無形は「錬成待ち」で残さず売却してOKです！',
+    caution: '※2番速度・4番クリダメ/体力%・6番体力%/攻撃%で有効ステが綺麗に伸びたものは、あらゆるセットの穴埋めになるため必ずロック。'
+  },
+
+  // ================= Phase 4：強化途中の成仏 ＆ 仕上げ整理 =================
+  {
+    id: 'step-14',
+    phase: 'p4',
+    phaseLabel: 'Phase 4｜強化途中・仕上げ',
+    title: 'Step 14：昔叩きかけて放置している「+3 〜 +9」の負けルーンを完全成仏',
+    impact: '目安: 30〜80個削減 / 即効性◎',
+    filterRecipe: '【ルーン一覧の右上プルダウン（並び替え）】➔ 「強化度」を選択 ➔ 横の矢印を「▲（昇順・低い順）」にする（+0の直下に+3・+6・+9が固まって並びます！）',
+    desc: '※ゲーム内の検索フィルターに強化度項目はありませんが、並び替えを「強化度 ▲（低い順）」にすると【+0 ➔ +3 ➔ +6 ➔ +9】が綺麗に塊で並びます！+6テストで負けて放置したままのルーンを一気に成仏させましょう。',
+    caution: '💡重要仕様：ゲーム内の「一括選択」は+1以上のルーンを自動保護して選びません。ゴミ箱マーク（選択売却）を押したあと、+3・+6・+9の塊を手動タップでチェックして売却してください！（暴走・意志・迅速・絶望の偶数%橙だけは保護）'
+  },
+  {
+    id: 'step-15',
+    phase: 'p4',
+    phaseLabel: 'Phase 4｜強化途中・仕上げ',
+    title: 'Step 15：未装着のまま眠る「+12・+15」の古い低スコア主力ルーンを棚卸し',
+    impact: '目安: 30〜100個削減 / 隠れ効果MAX！',
+    filterRecipe: '【右上プルダウン（並び替え）】強化度 ▼（高い順） ➔ 【種類】元気, 猛攻, 刃, 集中, 迅速など余剰セットから順にチェック',
+    desc: '昔は主力だったけれど今の基準では誰も着けていない「未装着の+12・+15ルーン」が倉庫を大量占拠しているケースが非常に多いです！速度が低い古い迅速+12や、実数跳ねしている昔の+12を売ると枠もマナも一気に回復します！',
+    caution: '※「闘志・決意・保護」や「レオ用の速度0高火力」は付け替えで出番が来やすいため、売るか迷ったら「📦 人間倉庫」の保管係キャラに着せて枠0消費で保管しましょう！'
+  },
+  {
+    id: 'step-16',
+    phase: 'p4',
+    phaseLabel: 'Phase 4｜強化途中・仕上げ',
+    title: 'Step 16：【仕上げ】実数変換ジェム ＆ 青色変換ジェム ＆ 不要セット練磨石を一括売却',
+    impact: '数百万マナ獲得＆ジェム枠大幅確保',
+    filterRecipe: '【ルーン管理 ➔ ジェム/練磨石タブ】➔ 実数（体力+/攻撃+/防御+）の変換ジェム ＆ 青色の変換ジェム ＆ 根性・命中・高揚の余剰分',
+    desc: 'ルーン本体だけでなくジェム/練磨石枠も一掃！実数の変換ジェム（青・紫）や数値の低い青ジェムを売るだけで数百万マナになり、使わないセット（根性・命中・高揚等）の余剰ジェム・練磨石も整理すると超スッキリします！',
+    caution: '※「攻撃速度」「体力%」「攻撃%」「防御%」の練磨石（青でも主力に使う！）は絶対に売らないこと！売るのは主に「変換ジェム」の不要分です。'
   }
 ];
 
@@ -10640,6 +10743,8 @@ let runeState = {
     subState: 'spd_init' // 'spd_init', 'spd_rolled', 'no_spd_tank', 'no_spd_atk', 'bad_subs'
   },
   cleanupCompleted: [],
+  cleanupPhase: 'all', // 'all', 'p1', 'p2', 'p3', 'p4'
+  cleanupHideDone: false,
   soldCount: 0,
   matrixCat: 'all', // 'all', '4set', '2set', 'rift', 'top'
   matrixRune: '', // 個別ルーン名クイック絞り込み（空なら全件）
@@ -10726,7 +10831,11 @@ function updateRuneHeaderBadges() {
   if (muleBadgeEl) muleBadgeEl.textContent = `${muleSavedSlots}枠`;
 
   const cleanupBadgeEl = document.getElementById('cleanup-progress-badge');
-  if (cleanupBadgeEl) cleanupBadgeEl.textContent = `${runeState.cleanupCompleted.length}/${CLEANUP_STEPS_DATA.length}`;
+  if (cleanupBadgeEl) {
+    const validIds = new Set(CLEANUP_STEPS_DATA.map(s => s.id));
+    const validDoneCount = runeState.cleanupCompleted.filter(id => validIds.has(id)).length;
+    cleanupBadgeEl.textContent = `${validDoneCount}/${CLEANUP_STEPS_DATA.length}`;
+  }
 }
 
 // ルーン整理ビュー全体の描画更新（非表示時はdirtyフラグのみ立てて遅延描画）
@@ -11259,15 +11368,16 @@ function renderRuneCheckerVerdict() {
 }
 
 // -----------------------------------------------------------------------------
-// 機能②：一括売却8ステップ・チェックリスト描画
+// 機能②：一括売却16ステップ・4フェーズチェックリスト描画
 // -----------------------------------------------------------------------------
 function renderCleanupSteps() {
   const container = document.getElementById('cleanup-steps-container');
   if (!container) return;
 
+  const validIds = new Set(CLEANUP_STEPS_DATA.map(s => s.id));
   const totalSteps = CLEANUP_STEPS_DATA.length;
-  const doneCount = runeState.cleanupCompleted.length;
-  const pct = Math.round((doneCount / totalSteps) * 100);
+  const doneCount = runeState.cleanupCompleted.filter(id => validIds.has(id)).length;
+  const pct = totalSteps > 0 ? Math.round((doneCount / totalSteps) * 100) : 0;
 
   const doneTextEl = document.getElementById('cleanup-done-text');
   const pctTextEl = document.getElementById('cleanup-percent-text');
@@ -11279,13 +11389,37 @@ function renderCleanupSteps() {
   if (fillEl) fillEl.style.width = `${pct}%`;
   if (soldCountEl) soldCountEl.textContent = runeState.soldCount || 0;
 
+  // フェーズフィルターボタンのアクティブ状態同期
+  const phaseBtns = document.querySelectorAll('#cleanup-phase-filters .cleanup-phase-btn');
+  phaseBtns.forEach(btn => {
+    btn.classList.toggle('active', (btn.dataset.cphase || 'all') === runeState.cleanupPhase);
+  });
+  const hideDoneToggle = document.getElementById('cleanup-hide-done-toggle');
+  if (hideDoneToggle) hideDoneToggle.checked = !!runeState.cleanupHideDone;
+
   container.innerHTML = '';
 
+  const visibleSteps = CLEANUP_STEPS_DATA.filter(step => {
+    if (runeState.cleanupPhase !== 'all' && step.phase !== runeState.cleanupPhase) return false;
+    if (runeState.cleanupHideDone && runeState.cleanupCompleted.includes(step.id)) return false;
+    return true;
+  });
+
+  if (visibleSteps.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state" style="padding: 28px 16px;">
+        <div class="empty-icon">🎉</div>
+        <p>この条件の断捨離ステップはすべて完了しています！<br>他のフェーズに切り替えるか、「未完了のみ表示」をOFFにして確認できます。</p>
+      </div>
+    `;
+    return;
+  }
+
   const frag = document.createDocumentFragment();
-  CLEANUP_STEPS_DATA.forEach(step => {
+  visibleSteps.forEach(step => {
     const isDone = runeState.cleanupCompleted.includes(step.id);
     const card = document.createElement('div');
-    card.className = `cleanup-step-card ${isDone ? 'completed' : ''}`;
+    card.className = `cleanup-step-card phase-${step.phase || 'p1'} ${isDone ? 'completed' : ''}`;
     card.innerHTML = `
       <div class="cleanup-step-top">
         <label class="cleanup-check-label">
@@ -11293,6 +11427,7 @@ function renderCleanupSteps() {
           <span class="cleanup-step-title">${escapeHtml(step.title)}</span>
         </label>
         <div class="cleanup-step-badges">
+          ${step.phaseLabel ? `<span class="cleanup-phase-badge phase-${step.phase || 'p1'}">${escapeHtml(step.phaseLabel)}</span>` : ''}
           <span class="cleanup-impact-badge">${escapeHtml(step.impact)}</span>
         </div>
       </div>
@@ -11953,6 +12088,25 @@ function setupRuneManagerEvents() {
       renderCleanupSteps();
       dirtyViews.delete('runes:cleanup');
       showToast('売却カウンターを0にリセットしました');
+    });
+  }
+
+  // 5.5. 一括売却ツアーのフェーズ絞り込み＆未完了のみトグル
+  const cleanupPhaseBtns = document.querySelectorAll('#cleanup-phase-filters .cleanup-phase-btn');
+  cleanupPhaseBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      runeState.cleanupPhase = btn.dataset.cphase || 'all';
+      renderCleanupSteps();
+      dirtyViews.delete('runes:cleanup');
+    });
+  });
+
+  const cleanupHideDoneToggle = document.getElementById('cleanup-hide-done-toggle');
+  if (cleanupHideDoneToggle) {
+    cleanupHideDoneToggle.addEventListener('change', (e) => {
+      runeState.cleanupHideDone = !!e.target.checked;
+      renderCleanupSteps();
+      dirtyViews.delete('runes:cleanup');
     });
   }
 
